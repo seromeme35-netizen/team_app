@@ -399,6 +399,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 24),
+                    SegmentedButton<bool>(
+                      segments: const [
+                        ButtonSegment<bool>(value: false, label: Text('دخول')),
+                        ButtonSegment<bool>(value: true, label: Text('حساب جديد')),
+                      ],
+                      selected: {_register},
+                      onSelectionChanged: _busy
+                          ? null
+                          : (s) => setState(() {
+                                _register = s.first;
+                                _error = null;
+                              }),
+                    ),
+                    const SizedBox(height: 16),
                     if (_register) ...[
                       TextFormField(
                         controller: _name,
@@ -490,6 +504,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           ? 'لديّ حساب، تسجيل الدخول'
                           : 'لاعب جديد؟ أنشئ حساباً'),
                     ),
+                    const SizedBox(height: 8),
+                    const Text('الإصدار 3',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 11, color: Colors.grey)),
                   ],
                 ),
               ),
