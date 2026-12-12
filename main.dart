@@ -305,7 +305,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _phone = TextEditingController();
   final _code = TextEditingController();
 
-  bool _register = false;
+  bool _register = true;
   bool _asAdmin = false;
   bool _busy = false;
   bool _hide = true;
@@ -505,7 +505,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           : 'لاعب جديد؟ أنشئ حساباً'),
                     ),
                     const SizedBox(height: 8),
-                    const Text('الإصدار 3',
+                    const Text('الإصدار 4',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 11, color: Colors.grey)),
                   ],
